@@ -6,6 +6,7 @@
 ### 参数
 
 `keyword`: `String` 查询关键词，可以是车组号和车次。
+
 `future`: `Boolean` 是否查询未来开行的车次，默认为`true`。可接受的值包括`true` `True` `1`。
 
 ### 返回
