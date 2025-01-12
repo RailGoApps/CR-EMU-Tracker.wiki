@@ -1,23 +1,21 @@
 # 本页施工尚未完成，可能随代码变更而变化，请注意观察更新
 
-### 地址
+### 请求地址
+
 `GET https://crtracker.azteam.cn/api/query`
 
-### 参数
+### 请求参数
 
-`keyword`: `String` 查询关键词，可以是车组号和车次。
+参数名 | 类型 | 是否必填 | 默认值 | 说明
+-- | -- | -- | -- | --
+keyword | String | 是 | None | 查询关键词。可以是车组号或列车号。
+future | Boolean | 否 | true | 是否查询未来的列车时刻。可接受值：true，True，1。
 
-`future`: `Boolean` 是否查询未来开行的车次，默认为`true`。可接受的值包括`true` `True` `1`。
-
-### 返回
-返回一组JSON数据，参见下方示例。
-
-### 示例
-
-Request: `GET https://crtracker.azteam.cn/api/query?keyword=CR400BF-5033&future=true`
-Response: 
-```
-{
+### 使用示例
+#### 请求示例
+`GET https://crtracker.azteam.cn/api/query?keyword=CR400BF-5033&future=true`
+#### 响应示例
+```{
     "data": [
         {
             "runDate": "2025-01-11 20:42",
@@ -45,13 +43,10 @@ Response:
             "trainNum": [
                 "G8809"
             ]
-        },
-        ......
+        }
     ],
     "success": true
 }
 ```
-
 ### 注意事项
-
-请勿过度使用本服务。本服务的CDN较为严格，发出过多请求造成无意的DoS攻击可能会致使您的IP地址被封禁，服务崩溃或CDN保护额被扣光。如果你需要源头大量数据，请自行部署。
+为防止过度使用和攻击，服务实施了严格的 CDN 保护。虽然服务端并未限速，但过多的请求可能会触发 CDN 端 DoS 保护机制，导致 IP 被封禁或服务中断。如果您需要大量数据，请考虑部署自己的服务实例，以避免消耗服务配额。
